@@ -3011,7 +3011,7 @@ and its body.
 ### What Kai forwards
 
 Exactly the requests lmgw's Chat makes (`lmgw-chat-ui` and the kit pieces it renders, as read at
-lmgw's WP3b), by method and path: 51 routes. The query is passed on as it came (only its characters
+lmgw 0.9.0), by method and path: 52 routes (Kai 0.3.0 has all but `variant`). The query is passed on as it came (only its characters
 are checked), and lmgw reads it. `{id}` is a whole number in lmgw's `i64` range, `{name}` one path
 segment of URL characters. Every segment, percent-decoded, is not empty, `.` or `..`, and holds no
 `/` or `\`: a URL library reads `%2e`, `%2E%2E`, `.%2e` and `%2e.` as dot segments too, so
@@ -3021,7 +3021,7 @@ The list is Kai's `src/browser/sidebar/admit.rs`.
 | | |
 |---|---|
 | GET | `/chat/api/feed`, `/chat/api/settings`, `/chat/api/tools`, `/chat/api/tools/{name}`, `/chat/api/knowledge/bases`, `/chat/api/knowledge/files/{id}/text`, `…/original`, `/chat/api/media/defaults`, `/chat/api/profiles`, `/chat/api/search`, `/chat/api/export`, `/chat/api/threads`, `/chat/api/threads/rows`, `/chat/api/threads/{id}`, `…/export`, `…/tasks`, `/chat/api/folders/{id}/export`, `/chat/api/attachments/{id}`, `…/text`, `/v1/models`, `/v1/audio/voices` |
-| POST | `/chat/api/threads`; a thread's `settings`, `delete`, `pin`, `title`, `archive`, `persist`, `move`, `attachments`, `transcribe`, `voice/warm`, `speech/stop`, `tasks/{name}/cancel`, `media/{name}/cancel`, `messages/{id}/delete`, `messages/{id}/speak`; the turns: `send`, `continue`, `approvals`, `answer`, `messages/{id}/edit`, `messages/{id}/regenerate`; `/chat/api/folders`, `/chat/api/folders/{id}`, `…/current`, `…/delete`; an attachment's `delete`, `mode`, `transcribe`, `media` |
+| POST | `/chat/api/threads`; a thread's `settings`, `delete`, `pin`, `title`, `archive`, `persist`, `move`, `attachments`, `transcribe`, `voice/warm`, `speech/stop`, `tasks/{name}/cancel`, `media/{name}/cancel`, `messages/{id}/delete`, `messages/{id}/speak`, `variant`; the turns: `send`, `continue`, `approvals`, `answer`, `messages/{id}/edit`, `messages/{id}/regenerate`; `/chat/api/folders`, `/chat/api/folders/{id}`, `…/current`, `…/delete`; an attachment's `delete`, `mode`, `transcribe`, `media` |
 
 Not forwarded: every `/api` route (the admin plane), the rest of `/v1`, `/v1/realtime` (a WebSocket
 the sidebar does not proxy yet), the profile editor's writes (the Chat lists the profiles only),

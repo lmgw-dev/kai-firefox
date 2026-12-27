@@ -99,7 +99,7 @@ export default [
       const manifest = JSON.parse(readFileSync(join(EXT_DIR, "manifest.json"), "utf8"));
       assert.equal(h.protocol, 1);
       assert.equal(h.ext_version, manifest.version);
-      assert.match(h.firefox, /^159\./);
+      assert.match(h.firefox, /^\d+\./);
       assert.match(h.profile, /^[0-9a-f-]{36}$/);
       assert.deepEqual([...h.ops].sort(), OPS);
       assert.equal(c.raw[0].t, "hello", "nothing before the hello");

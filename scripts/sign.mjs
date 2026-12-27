@@ -186,10 +186,10 @@ cpSync(join(root, SIDEBAR_OUT), join(stage, "sidebar"), { recursive: true });
 if (treeHash(join(stage, "sidebar")) !== built.output) die(`the staged copy of ${SIDEBAR_OUT}/ is not what the recorded build made: it changed while it was copied`);
 log(`  sidebar page: ${SIDEBAR_OUT}/ (built from sources ${sidebarSources.slice(0, 12)}, lmgw tree ${lmgwTree.slice(0, 12)}, ${lmgwTag}${built.rustc ? `, ${built.rustc}` : ""}; output ${built.output.slice(0, 12)})`);
 if (rustNote) log(`  warning: ${rustNote}; a real run refuses it`);
-// The fonts go with their licence (IBM Plex: the SIL Open Font License, fonts/OFL.txt).
+// The fonts go with their licence (the SIL Open Font License, fonts/OFL.txt, from lmgw's fonts folder).
 const fontsDir = join(stage, "sidebar", "fonts");
 if (existsSync(fontsDir) && readdirSync(fontsDir).some((f) => /\.(woff2?|ttf|otf)$/i.test(f)) && !existsSync(join(fontsDir, "OFL.txt"))) {
-  die(`the staged sidebar page has fonts without their licence text (sidebar/fonts/OFL.txt): its build did not copy sidebar/assets/IBM-Plex-OFL.txt`);
+  die(`the staged sidebar page has fonts without their licence text (sidebar/fonts/OFL.txt): lmgw's fonts folder, which the build copies, carries it`);
 }
 if (lmgwTag === "unpublished") log("  warning: LMGW_PIN's lmgw_tag is unpublished: a reviewer cannot fetch lmgw's crates to build the sidebar page (BUILD-FOR-REVIEWERS.md says so)");
 
@@ -278,8 +278,8 @@ The sidebar page is Rust compiled to WebAssembly with Leptos (\`sidebar/\`, its 
 its wasm-bindgen glue (\`kai-firefox-sidebar-*.js\`, \`snippets/\`), the page and its loader, and stylesheets, fonts and
 the code-block libraries (\`vendor/\`: highlight.js, KaTeX and DOMPurify as published by their authors, and in Mermaid's
 place a stand-in, \`sidebar/assets/mermaid-absent.js\`, since Mermaid's one 5.6 MB script is over the validator's 5 MB)
-copied from the crates it builds with (IBM Plex's licence, the SIL Open Font License, beside the fonts:
-\`fonts/OFL.txt\`, from \`sidebar/assets/IBM-Plex-OFL.txt\`). It uses lmgw's chat crates (\`lmgw-chat-ui\`, \`lmgw-ui-kit\`, \`lmgw-api-types\`,
+copied from the crates it builds with (the fonts' licence, the SIL Open Font License, beside them:
+\`fonts/OFL.txt\`). It uses lmgw's chat crates (\`lmgw-chat-ui\`, \`lmgw-ui-kit\`, \`lmgw-api-types\`,
 \`lmgw-client\`, MIT) at the source tree \`LMGW_PIN\` names (tree ${lmgwTree}${lmgwTag === "unpublished" ? "" : `, release ${lmgwTag} of https://github.com/lmgw-dev/lmgw`}).
 ${
   lmgwTag === "unpublished"

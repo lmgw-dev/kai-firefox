@@ -5,6 +5,12 @@ Measured 2026-11-03 with Firefox 159.0 (headless), kai-firefox `feat/accept`, Ka
 kai-firefox `feat/handsfree`, Kai `feat/browser-handsfree`) and after WP10b's security review's fix
 round. Design §6.4, §6.6, D4, §11.
 
+Section 1 was run again on 2026-12-26 with Firefox 162.0.2 (headless), kai-firefox `b645381`, Kai
+`53b8ca8` built against lmgw v0.9.0's client crates (the run starts no lmgw): all 18 steps pass
+(53 s), with the question counts and spoken sentences of the table. `browser.announce = true` is new
+in the run's configuration: since Kai `578a2c8` announcements follow that key alone, and without it
+3 of the 18 steps failed. Sections 2 and 3 were not run again.
+
 ## 1. The acceptance runs (§6.6)
 
 How to run: in Kai, `just browser-accept <kai-firefox checkout>` (default `../kai-firefox`). Kai's
@@ -19,7 +25,8 @@ What is real and what stands in:
 - Real: the provider's routes, the focus rule, the site rules, the commit guard and the network
   gate, the host's dispatch (K15 policy, preparation, confirmation, handler), the real
   `kai-browser-host` and the extension.
-- Configuration: `[browser] hands_and_eyes = true`, the fixture's two origins in
+- Configuration: `[browser] hands_and_eyes = true` and `announce = true` (which Kai's settings
+  window writes when hands and eyes is turned on there), the fixture's two origins in
   `[browser.sites] act`, defaults otherwise. Calls go in as Kai's own voice session's
   (`Caller::Own`) with lmgw's deadline.
 - Stand-ins:

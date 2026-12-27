@@ -38,8 +38,8 @@ pub fn mount() {
     leptos::mount::mount_to_body(App);
 }
 
-/// The open thread, kept for as long as the page lives: the sidebar has no address bar, and a
-/// sidebar opened again starts at the first thread listed.
+/// The open thread, kept for as long as the page lives: the sidebar has no address bar. A sidebar
+/// opened again gets the last stored conversation from the Chat itself (its `localStorage`).
 #[derive(Default)]
 struct Memory(Mutex<Option<i64>>);
 

@@ -64,10 +64,12 @@ Kai's current conversation. Above the Chat, a strip shows:
 
 - **Firefox 154 or newer**, as a regular package (Fedora's RPM, for example). A Flatpak or Snap
   Firefox can't reach Kai yet. Other browsers aren't supported yet.
-- **Kai 0.3.0 or later** on the same computer, paired with lmgw. Its RPM includes the Firefox link
-  (`kai-browser-host`); earlier releases don't have it. See
+- **Kai 0.4.0 or later** on the same computer, paired with lmgw. Its RPM includes the Firefox link
+  (`kai-browser-host`). Kai 0.3.0 links too, but does not forward the sidebar's request for
+  switching between a reply's answers. See
   [Kai's README](https://github.com/lmgw-dev/kai#install) to install and pair Kai.
-- **lmgw 0.6.0 or later**: the sidebar is built on its Chat.
+- **lmgw 0.9.0 or later**: the sidebar is built on its Chat, which changed with 0.9.0 (deleting a
+  message takes everything after it, and a regenerated reply keeps the earlier one).
 - For Firefox's own pages and dialogs, the desktop's accessibility has to be on when Firefox
   starts.
 - Nothing else. The extension talks only to Kai, through Firefox's native messaging. It holds no
@@ -225,8 +227,7 @@ These are not built yet:
   logins, and video captions.
 - **Voice in the sidebar** (dictation or a voice session): talk to Kai with its talk key instead.
 - **In the sidebar:** changing a site's rule from the strip, highlighting the element an approval
-  is about, keeping the open thread when you close and reopen the sidebar, and drawing Mermaid
-  diagrams (their source is shown instead).
+  is about, and drawing Mermaid diagrams (their source is shown instead).
 - **Simple commands without a model.** "Scroll down" is a model turn, so it takes as long as the
   model does.
 - **Settings per Firefox profile.** Kai links several profiles, with one configuration for all.

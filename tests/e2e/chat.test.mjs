@@ -18,7 +18,7 @@ export const built = () => existsSync(join(EXT_DIR, "sidebar", "sidebar.html"));
 const CHAT_READY = `!!document.querySelector(".chat-main")`;
 
 // A fresh lmgw behind the fake Kai, the first tab on a fixture page, and the sidebar open on it.
-async function up(env, { rules, path = "article.html" } = {}) {
+async function up(env, { rules, path = "article.html", keep = false } = {}) {
   if (!built()) throw new Error("the sidebar page is not built: run scripts/sidebar.sh (release) or scripts/sidebar.sh debug first");
   const lmgw = fakeLmgw();
   env.kai.rules = rules ?? (() => "act");
@@ -28,6 +28,9 @@ async function up(env, { rules, path = "article.html" } = {}) {
   const first = await firstTab(env);
   await call(env, "tabs.switch@1", { tab: first });
   await call(env, "tabs.go@1", { tab: first, url: env.site.url(path) });
+  // The Chat keeps the last open conversation and its drafts in localStorage, which the
+  // extension's pages share and one test would hand to the next: emptied unless `keep`.
+  if (!keep) await env.ext("(localStorage.clear(), 1)");
   await openSidebar(env.ff, { ready: CHAT_READY, what: "the Chat" });
   return { lmgw, rec, first };
 }
@@ -136,6 +139,24 @@ export default [
         // lmgw saw exactly Kai's).
         assert.ok(rec.reqs.length >= 4);
         assert.ok(rec.reqs.every((r) => Number.isSafeInteger(r.frame.id) && r.frame.id > 0));
+      } finally {
+        await closeSidebar(env.ff);
+      }
+    },
+  },
+  {
+    name: "chat: a sidebar opened again shows the conversation that was open",
+    async fn(env) {
+      await up(env);
+      try {
+        await waitFor(async () => (await page(env)).text.includes("Trail Lamp"), { what: "the first thread" });
+        await click(env, "[data-drawer=Conversations]");
+        await waitFor(() => inSidebar(env.ff, `!!document.querySelector("[data-thread='2'] .thread-title")`), { what: "the list's drawer" });
+        await click(env, "[data-thread='2'] .thread-title");
+        await waitFor(async () => (await page(env)).text.includes("Here is a page"), { what: "the second thread" });
+        await closeSidebar(env.ff);
+        await up(env, { keep: true });
+        await waitFor(async () => (await page(env)).text.includes("Here is a page"), { what: "the second thread again" });
       } finally {
         await closeSidebar(env.ff);
       }

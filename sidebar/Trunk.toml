@@ -29,10 +29,3 @@ command_arguments = ["-c", "mv \"$TRUNK_STAGING_DIR/index.html\" \"$TRUNK_STAGIN
 stage = "post_build"
 command = "sh"
 command_arguments = ["-c", "cp \"$TRUNK_SOURCE_DIR/assets/mermaid-absent.js\" \"$TRUNK_STAGING_DIR/vendor/mermaid/mermaid.min.js\""]
-
-# The fonts lmgw-ui's app.css names (IBM Plex) are under the SIL Open Font License, which goes with
-# them: its text beside them, fonts/OFL.txt (assets/IBM-Plex-OFL.txt; lmgw's crates carry none yet).
-[[hooks]]
-stage = "post_build"
-command = "sh"
-command_arguments = ["-c", "cp \"$TRUNK_SOURCE_DIR/assets/IBM-Plex-OFL.txt\" \"$TRUNK_STAGING_DIR/fonts/OFL.txt\""]
